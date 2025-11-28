@@ -17,7 +17,7 @@
 </svelte:head>
 
 <div
-        class=" flex flex-col w-full h-screen max-h-[100dvh] transition-width duration-200 ease-in-out"
+        class=" flex flex-col w-full h-screen max-h-[100dvh] transition-all duration-300 ease-in-out"
 >
         <nav class="   px-2.5 pt-1.5 backdrop-blur-xl w-full drag-region">
                 <div class=" flex items-center">
@@ -62,7 +62,7 @@
                 </div>
         </nav>
 
-        <div class=" flex-1 max-h-full overflow-y-auto">
+        <div class=" flex-1 max-h-full overflow-y-auto transition-all duration-300">
                 <slot />
         </div>
 </div>
