@@ -1579,58 +1579,36 @@
                                                                         </div>
                                                                 </div>
 
-                                                                <div class="ml-auto self-end flex items-center gap-2 shrink-0">
-                                                                        {#if (taskIds && taskIds.length > 0) || (history.currentId && history.messages[history.currentId]?.done != true) || generating}
-                                                                                <div class=" flex items-center">
-                                                                                        <Tooltip content="">
-                                                                                                <button
-                                                                                                        class="flex h-8 w-8 items-center justify-center rounded-full bg-white hover:bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-800 transition"
-                                                                                                        on:click={() => {
-                                                                                                                stopResponse();
-                                                                                                        }}
-                                                                                                >
-                                                                                                        <svg
-                                                                                                                xmlns="http://www.w3.org/2000/svg"
-                                                                                                                viewBox="0 0 24 24"
-                                                                                                                fill="currentColor"
-                                                                                                                class="size-5"
-                                                                                                        >
-                                                                                                                <path
-                                                                                                                        fill-rule="evenodd"
-                                                                                                                        d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm6-2.438c0-.724.588-1.312 1.313-1.312h4.874c.725 0 1.313.588 1.313 1.313v4.874c0 .725-.588 1.313-1.313 1.313H9.564a1.312 1.312 0 01-1.313-1.313V9.564z"
-                                                                                                                        clip-rule="evenodd"
-                                                                                                                />
-                                                                                                        </svg>
-                                                                                                </button>
-                                                                                        </Tooltip>
-                                                                                </div>
-                                                                        {:else}
-                                                                                <Tooltip content="">
-                                                                                        <button
-                                                                                                id="send-message-button"
-                                                                                                class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none disabled:pointer-events-none {!(prompt === '' && files.length === 0)
-                                                                                                        ? 'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/80'
-                                                                                                        : 'bg-black/40 text-white dark:bg-[#515151] dark:text-gray-400'}"
-                                                                                                type="submit"
-                                                                                                disabled={prompt === '' && files.length === 0}
-                                                                                        >
-                                                                                                <svg
-                                                                                                        xmlns="http://www.w3.org/2000/svg"
-                                                                                                        viewBox="0 0 24 24"
-                                                                                                        fill="none"
-                                                                                                        stroke="currentColor"
-                                                                                                        stroke-width="2"
-                                                                                                        stroke-linecap="round"
-                                                                                                        stroke-linejoin="round"
-                                                                                                        class="size-6"
-                                                                                                >
-                                                                                                        <path d="M12 5.25L12 18.75" />
-                                                                                                        <path d="M18.75 12L12 5.25L5.25 12" />
-                                                                                                </svg>
-                                                                                        </button>
-                                                                                </Tooltip>
-                                                                        {/if}
-                                                                </div>
+				<div class="ml-auto self-end flex items-center gap-2 shrink-0">
+					<Tooltip content="">
+						<button
+							id="send-message-button"
+							class="flex h-8 w-8 items-center justify-center rounded-full text-sm font-medium transition-colors focus-visible:outline-none {generating
+								? 'bg-white hover:bg-gray-100 text-gray-800 dark:bg-gray-700 dark:text-white dark:hover:bg-gray-800'
+								: !(prompt === '' && files.length === 0)
+									? 'bg-black text-white hover:bg-black/80 dark:bg-white dark:text-black dark:hover:bg-white/80'
+									: 'bg-black/40 text-white dark:bg-[#515151] dark:text-gray-400 disabled:pointer-events-none'}"
+							type={generating ? 'button' : 'submit'}
+							disabled={!generating && (prompt === '' && files.length === 0)}
+							on:click={() => {
+								if (generating) {
+									stopResponse();
+								}
+							}}
+						>
+							{#if generating}
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="size-5">
+									<path fill-rule="evenodd" d="M2.25 12c0-5.385 4.365-9.75 9.75-9.75s9.75 4.365 9.75 9.75-4.365 9.75-9.75 9.75S2.25 17.385 2.25 12zm6-2.438c0-.724.588-1.312 1.313-1.312h4.874c.725 0 1.313.588 1.313 1.313v4.874c0 .725-.588 1.313-1.313 1.313H9.564a1.312 1.312 0 01-1.313-1.313V9.564z" clip-rule="evenodd" />
+								</svg>
+							{:else}
+								<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="size-6">
+									<path d="M12 5.25L12 18.75" />
+									<path d="M18.75 12L12 5.25L5.25 12" />
+								</svg>
+							{/if}
+						</button>
+					</Tooltip>
+				</div>
                                                         </div>
                                                 </div>
 
