@@ -17,9 +17,9 @@
 </svelte:head>
 
 <div
-        class=" flex flex-col w-full h-screen max-h-[100dvh] transition-all duration-300 ease-in-out"
+        class="flex flex-col h-screen max-h-[100dvh] w-full transition-all duration-300 ease-in-out overflow-hidden"
 >
-        <nav class="   px-2.5 pt-1.5 backdrop-blur-xl w-full drag-region">
+        <nav class="px-2.5 pt-1.5 backdrop-blur-xl w-full drag-region">
                 <div class=" flex items-center">
                         <div class="{$mobile ? 'flex' : 'hidden'} flex-none items-center self-end mt-1.5">
                                 <Tooltip
@@ -62,7 +62,7 @@
                 </div>
         </nav>
 
-        <div class=" flex-1 max-h-full overflow-y-auto transition-all duration-300">
+        <div class="flex-1 overflow-auto transition-all duration-300">
                 <slot />
         </div>
 </div>

@@ -182,6 +182,14 @@
                         {#if !['user', 'admin'].includes($user?.role)}
                                 <AccountPending />
                         {:else}
+                                <style>
+                                        :global(.app-content-wrapper) {
+                                                display: flex;
+                                                flex: 1;
+                                                min-width: 0;
+                                                overflow: hidden;
+                                        }
+                                </style>
                                 {#if localDBChats.length > 0}
                                         <div class="fixed w-full h-full flex z-50">
                                                 <div
@@ -239,7 +247,7 @@
 
                                 <Sidebar />
 
-                                <div class="flex-1 min-w-0 overflow-hidden">
+                                <div class="app-content-wrapper">
                                         <slot />
                                 </div>
                         {/if}
