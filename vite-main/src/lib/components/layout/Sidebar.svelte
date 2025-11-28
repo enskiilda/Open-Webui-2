@@ -524,7 +524,7 @@
         <div
                 bind:this={navElement}
                 id="sidebar"
-                class="h-screen max-h-[100dvh] min-h-screen select-none {$showSidebar ? 'w-[260px]' : 'w-[48px]'} bg-[#f9f9f9] dark:bg-[#181818] border-e border-[#f5f5f5] dark:border-[#2e2e2e] shrink-0 text-gray-900 dark:text-gray-200 text-sm overflow-x-hidden transition-all duration-300
+                class="h-screen max-h-[100dvh] min-h-screen select-none {$showSidebar ? 'w-[260px]' : 'w-[48px]'} {$showSidebar ? 'bg-[#f9f9f9] dark:bg-[#181818]' : 'bg-white dark:bg-[#212121]'} border-e border-[#f5f5f5] dark:border-[#2e2e2e] shrink-0 text-gray-900 dark:text-gray-200 text-sm overflow-x-hidden transition-all duration-300
         "
                 data-state={$showSidebar}
         >
